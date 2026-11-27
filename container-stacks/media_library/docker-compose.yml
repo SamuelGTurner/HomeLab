@@ -116,6 +116,9 @@ services:
       gluetun:
         condition: service_healthy
         restart: true
+      prowlarr:
+      nzbget:
+      qbittorrent:
     networks:
       gluetun:
       reverse_proxy:
@@ -142,6 +145,9 @@ services:
       gluetun:
         condition: service_healthy
         restart: true
+      prowlarr:
+      nzbget:
+      qbittorrent:
     networks:
       gluetun:
       reverse_proxy:
@@ -164,6 +170,12 @@ services:
     image: lscr.io/linuxserver/bazarr:latest
     container_name: bazarr
     restart: unless-stopped
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+      sonarr:
+      radarr:
     networks:
       gluetun:
       reverse_proxy:
@@ -190,6 +202,8 @@ services:
       gluetun:
         condition: service_healthy
         restart: true
+      sonarr:
+      radarr:
     init: true
     networks:
       gluetun:
