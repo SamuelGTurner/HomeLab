@@ -117,8 +117,11 @@ services:
         condition: service_healthy
         restart: true
       prowlarr:
+        condition: service_started
       nzbget:
+        condition: service_started
       qbittorrent:
+        condition: service_started
     networks:
       gluetun:
       reverse_proxy:
@@ -146,8 +149,11 @@ services:
         condition: service_healthy
         restart: true
       prowlarr:
+        condition: service_started
       nzbget:
+        condition: service_started
       qbittorrent:
+        condition: service_started
     networks:
       gluetun:
       reverse_proxy:
@@ -175,7 +181,9 @@ services:
         condition: service_healthy
         restart: true
       sonarr:
+        condition: service_started
       radarr:
+        condition: service_started
     networks:
       gluetun:
       reverse_proxy:
@@ -203,7 +211,9 @@ services:
         condition: service_healthy
         restart: true
       sonarr:
+        condition: service_started
       radarr:
+        condition: service_started
     init: true
     networks:
       gluetun:
