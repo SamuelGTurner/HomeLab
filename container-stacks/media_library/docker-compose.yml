@@ -26,13 +26,6 @@ services:
       - NET_ADMIN
     devices:
       - /dev/net/tun:/dev/net/tun
-    healthcheck:
-      test: ping -c 1 www.google.com || exit 1
-      interval: 600s
-      timeout: 10s
-      retries: 5
-      start_period: 30s
-      start_interval: 5s
     hostname: gluetun
     labels:
       traefik.enable: true
