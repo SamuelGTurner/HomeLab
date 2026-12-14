@@ -4,8 +4,7 @@ services:
     image: factoriotools/factorio:latest
     restart: unless-stopped
     depends_on:
-      reverse-proxy:
-        condition: service_healthy
+      - reverse-proxy
     networks:
       reverse_proxy:
     ports:
@@ -27,8 +26,7 @@ services:
     - no-new-privileges:true
     restart: unless-stopped
     depends_on:
-      cloudflared-tunnel:
-        condition: service_healthy
+      - cloudflared-tunnel
     command:
     - --log
     - --log.level=${LOG_LEVEL:-INFO}
