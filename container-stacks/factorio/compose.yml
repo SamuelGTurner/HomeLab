@@ -102,7 +102,7 @@ services:
     environment:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN}
 
-network:
+networks:
   reverse_proxy:
   docker_socket_proxy:
     external: true
