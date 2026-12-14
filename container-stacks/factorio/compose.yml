@@ -10,6 +10,7 @@ services:
     environment:
       LOAD_LATEST_SAVE: ${LOAD_LATEST_SAVE}
       SAVE_NAME: ${SAVE_NAME}
+    mem_limit: 3g
 
 volumes:
   factorio:
