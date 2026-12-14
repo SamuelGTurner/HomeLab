@@ -8,8 +8,8 @@ services:
     volumes:
       - factorio:/factorio
     environment:
-      LOAD_LATEST_SAVE: true
-      SAVE_NAME: test
+      LOAD_LATEST_SAVE: ${LOAD_LATEST_SAVE}
+      SAVE_NAME: ${SAVE_NAME}
 
 volumes:
   factorio:
